@@ -1,0 +1,326 @@
+/* ЗАГАЛЬНІ СТИЛІ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #fafafa;
+    color: #333;
+    overflow-x: hidden; 
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px; 
+    background-image: linear-gradient(to right, #06a1ac, #fafafa);
+    box-shadow: 0 20px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;          
+    color: #ccd4f8;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #6d9fd8;
+}
+
+
+.profile-section {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+    min-height: 4vh;
+    padding: 0px 0 15px 25px; 
+    background-color: #fbfbfb;
+}
+
+.profile-avatar {
+    width: 180px; 
+    height: 180px;
+    border-radius: 50%; 
+    overflow: hidden; 
+    margin-bottom: 15px;
+    border: 4px solid #eccfde; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.profile-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-right: 80px; 
+    flex: 1;
+}
+
+.profile-text h1 {
+    font-size: 54px;
+    margin-bottom: 1px;
+    color: #2f3542;
+}
+
+.profile-text h2 {
+    font-size: 24px;
+    color: #ea409b;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.profile-text p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #323f57;
+}
+
+.profile-image {
+    flex: 1;
+    height: 100vh;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 80%;
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 70%);
+}
+
+/* ГАЛЕРЕЯ НА ГОЛОВНІЙ */
+#gallery {
+    padding: 0px 0 80px 50px;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.gallery-title {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.swipe-hint {
+    color: #1f1717;
+    margin-bottom: 30px;
+}
+
+.horizontal-scroll-wrapper {
+    display: flex;
+    overflow-x: auto;
+    gap: 30px;
+    padding: 20px 50px 40px 0;
+    scroll-snap-type: x mandatory;
+}
+
+.horizontal-scroll-wrapper::-webkit-scrollbar {
+    height: 10px;
+}
+.horizontal-scroll-wrapper::-webkit-scrollbar-track {
+    background: #eaeaea;
+    border-radius: 5px;
+}
+.horizontal-scroll-wrapper::-webkit-scrollbar-thumb {
+    background-image: linear-gradient(to right, #b4ddf5, #d385f1, #b4ddf5);
+    border-radius: 5px;
+}
+
+/* КАРТКИ */
+.card {
+    flex: 0 0 350px;
+    height: 450px;
+    background-color: #b5b8c5;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 20px rgba(25, 6, 131, 0.08);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid transparent;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+    z-index: 1;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(214, 121, 226, 0.342);
+    border-color: #4772ff9c;
+}
+
+.card h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #ffffff;
+    position: relative; 
+    z-index: 2;
+}
+
+.card p {
+    color: #e0e0e0;
+    position: relative; 
+    z-index: 2;
+}
+
+/* ФОТО КАРТОК */
+.card-autocad { background-image: url('image/шапка автокад.jpg'); }
+.card-3dsmax { background-image: url('image/шапка 3д.jpg'); }
+.card-paint { background-image: url('image/шапка рисун.jpg'); }
+.card-web { background-image: url('image/шапка веб.jpg'); }
+.card-art { background-image: url('image/шапка живоп.jpg'); }
+.card-modeling { background-image: url('image/шапка макет.jpg'); }
+.card-composition { background-image: url('image/шапка компози.jpg'); }
+
+/* ВНУТРІШНЯ СТОРІНКА РОБІТ (ТІ САМІ СТИЛІ, ЯКІ ПРОПАЛИ) */
+.page-container {
+    padding: 60px 50px;
+    max-width: 1500px;
+    margin: 0 auto;
+    min-height: 80vh;
+}
+
+.page-header {
+    margin-bottom: 40px;
+    border-left: 5px solid #06a1ac;
+    padding-left: 20px;
+}
+
+.page-header h1 {
+    font-size: 42px;
+    color: #2f3542;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.work-item {
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    background: #eee;
+    height: 300px;
+}
+
+.work-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    cursor: pointer;
+}
+
+.work-item:hover img {
+    transform: scale(1.1);
+}
+
+/* НАВІГАЦІЯ ВНИЗУ */
+.navigation-footer {
+    margin-top: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid #ddd;
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: #f0f0f0;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #e0e0e0;
+}
+
+.nav-btn.next {
+    background-image: linear-gradient(to right, #06a1ac, #6d9fd8);
+    color: white;
+}
+
+.nav-btn.next:hover {
+    box-shadow: 0 5px 15px rgba(6, 161, 172, 0.4);
+    transform: translateY(-2px);
+}
+
+/* ПІДВАЛ (ФУТЕР) — ВИПРАВЛЕНО (окремо контакти та соцмережі) */
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 50px;
+    background-color: #2f3542;
+    color: #ccb5b5;
+}
+
+.footer-contacts {
+    text-align: left;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-socials a {
+    color: #ccb5b5;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.footer-socials a:hover {
+    color: #06a1ac;
+}
